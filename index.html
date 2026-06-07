@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Plan your student loan payoff with clear projections and personalized payment scenarios."
+    />
+    <meta name="theme-color" content="#0d3b2e" />
+    <title>Fokalview Loan | Student Loan Payoff Planner</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Fokalview Loan home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+        <span>fokalview<strong>loan</strong></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#planner">Planner</a>
+        <a href="#strategy">Strategy</a>
+        <a href="#about">About</a>
+      </nav>
+      <a class="header-button" href="#planner">Build my plan</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Student loan payoff planner</p>
+          <h1>See the road to <em>debt-free.</em></h1>
+          <p class="hero-intro">
+            Model your student loans, test monthly payments, and understand exactly
+            how much time and interest each choice may cost.
+          </p>
+          <a class="primary-button" href="#planner">Start planning <span>→</span></a>
+        </div>
+
+        <div class="hero-visual" aria-label="Example payoff overview">
+          <div class="mini-card mini-card-top">
+            <span>Potential interest saved</span>
+            <strong id="hero-savings">$0</strong>
+            <small>with an extra $250 each month</small>
+          </div>
+          <div class="ring-wrap">
+            <div class="ring">
+              <div>
+                <strong id="hero-years">0</strong>
+                <span>years to go</span>
+              </div>
+            </div>
+          </div>
+          <div class="mini-card mini-card-bottom">
+            <span>Estimated payoff</span>
+            <strong id="hero-date">—</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="trust-strip" aria-label="Tool features">
+        <span><b>01</b> Real-time projections</span>
+        <span><b>02</b> Private by design</span>
+        <span><b>03</b> No account required</span>
+        <span><b>04</b> Free planning tool</span>
+      </section>
+
+      <section class="planner-section" id="planner">
+        <div class="section-heading">
+          <p class="eyebrow">Your numbers, made clearer</p>
+          <h2>Build your payoff plan</h2>
+          <p>Adjust any input and your projection updates instantly.</p>
+        </div>
+
+        <div class="planner-shell">
+          <aside class="controls-card">
+            <div class="panel-heading">
+              <div>
+                <span>Loan details</span>
+                <h3>Tell us where you stand</h3>
+              </div>
+              <button id="reset-button" class="text-button" type="button">Reset</button>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <label for="current-debt">Current student loan debt</label>
+                <output id="current-debt-output" for="current-debt">$126,000</output>
+              </div>
+              <input id="current-debt" type="range" min="0" max="250000" step="1000" value="126000" />
+              <div class="range-ends"><span>$0</span><span>$250k</span></div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <label for="future-debt">Additional borrowing</label>
+                <output id="future-debt-output" for="future-debt">$30,000</output>
+              </div>
+              <input id="future-debt" type="range" min="0" max="100000" step="1000" value="30000" />
+              <div class="range-ends"><span>$0</span><span>$100k</span></div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <label for="interest-rate">Average interest rate</label>
+                <output id="interest-rate-output" for="interest-rate">6.5%</output>
+              </div>
+              <input id="interest-rate" type="range" min="0" max="15" step="0.1" value="6.5" />
+              <div class="range-ends"><span>0%</span><span>15%</span></div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <label for="salary">Expected annual salary</label>
+                <output id="salary-output" for="salary">$75,000</output>
+              </div>
+              <input id="salary" type="range" min="25000" max="250000" step="5000" value="75000" />
+              <div class="range-ends"><span>$25k</span><span>$250k</span></div>
+            </div>
+
+            <div class="control-group payment-control">
+              <div class="control-label">
+                <label for="monthly-payment">Planned monthly payment</label>
+                <output id="monthly-payment-output" for="monthly-payment">$1,500</output>
+              </div>
+              <input id="monthly-payment" type="range" min="100" max="6000" step="50" value="1500" />
+              <div class="range-ends"><span>$100</span><span>$6,000</span></div>
+              <button id="suggested-button" class="suggestion" type="button">
+                Use suggested payment: <strong id="suggested-payment">$625</strong>
+              </button>
+            </div>
+          </aside>
+
+          <div class="results-column">
+            <div class="metric-grid">
+              <article class="metric-card total-card">
+                <span>Total loan</span>
+                <strong id="total-loan">$156,000</strong>
+                <small>Current + future borrowing</small>
+              </article>
+              <article class="metric-card">
+                <span>Payoff time</span>
+                <strong id="payoff-time">—</strong>
+                <small id="payoff-date">Estimated payoff date</small>
+              </article>
+              <article class="metric-card">
+                <span>Total interest</span>
+                <strong id="total-interest">—</strong>
+                <small>Over the full payoff period</small>
+              </article>
+            </div>
+
+            <div id="warning" class="warning" role="status" hidden>
+              Your payment does not cover the monthly interest. Increase it to create a payoff path.
+            </div>
+
+            <article class="chart-card">
+              <div class="panel-heading">
+                <div>
+                  <span>Balance projection</span>
+                  <h3>Your loan over time</h3>
+                </div>
+                <div class="legend"><i></i> Remaining balance</div>
+              </div>
+              <div class="chart-wrap">
+                <canvas id="balance-chart" aria-label="Projected loan balance over time"></canvas>
+              </div>
+            </article>
+
+            <article class="summary-card" id="strategy">
+              <div class="summary-copy">
+                <p class="eyebrow">One small change</p>
+                <h3>Add $250 per month</h3>
+                <p id="comparison-copy">See how a little more each month could change your path.</p>
+              </div>
+              <div class="comparison-grid">
+                <div>
+                  <span>Time saved</span>
+                  <strong id="time-saved">—</strong>
+                </div>
+                <div>
+                  <span>Interest saved</span>
+                  <strong id="interest-saved">—</strong>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="about-section" id="about">
+        <div>
+          <p class="eyebrow light">Know before you borrow</p>
+          <h2>A planning tool, not a sales pitch.</h2>
+        </div>
+        <div class="about-copy">
+          <p>
+            Fokalview Loan helps you understand the long-term impact of student debt
+            before making your next move. Your numbers stay in your browser and are
+            never submitted or stored.
+          </p>
+          <p>
+            Estimates use standard fixed-rate amortization and do not include
+            income-driven repayment, forgiveness, deferment, or variable rates.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <a class="brand footer-brand" href="#">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+        <span>fokalview<strong>loan</strong></span>
+      </a>
+      <p>Clearer choices for the road ahead.</p>
+      <p class="disclaimer">
+        Educational estimates only. Fokalview Loan is not a lender or financial advisor.
+      </p>
+      <span>© 2026 Fokalview</span>
+    </footer>
+  </body>
+</html>

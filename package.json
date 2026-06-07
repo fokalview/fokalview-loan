@@ -1,0 +1,25 @@
+{
+  "name": "fokalview-loan",
+  "version": "2.0.0",
+  "description": "Fokalview student loan payoff planner",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "serve": "npx http-server -p 8000"
+  },
+  "keywords": [
+    "student-loans",
+    "loan-calculator",
+    "finance",
+    "debt-payoff",
+    "amortization",
+    "react",
+    "calculator"
+  ],
+  "author": "Mikal Brown",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fokalview/fokalview-loan.git"
+  }
+}
